@@ -96,6 +96,7 @@
 
     const info = el('p', 'cs_card_info');
     info.appendChild(el('span', 'cs_card_title', sheet.title));
+    if (sheet.description) info.appendChild(el('span', 'cs_card_desc', sheet.description));
     info.appendChild(el('span', 'cs_card_count', slidesLabel(sheet.slides)));
 
     card.append(cover, info);
