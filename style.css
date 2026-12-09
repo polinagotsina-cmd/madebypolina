@@ -33,7 +33,9 @@ body {
 }
 
 .menu_container {
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-radius: 50px;
   padding: 6px 6px 6px 24px;
   width: fit-content;
@@ -241,106 +243,6 @@ body {
   padding: 4px 10px;
 }
 
-
-.rev_up_cont {
-  display: flex;
-  gap: 12px;
-  width: 460px;
-  margin-top: 20vw;
-  margin-bottom: 0vw;
-}
-
-.kittens {
-  width: 300px;
-  height: auto;
-}
-
-.rew_up {
-  display: flex;
-  justify-content: center;
-}
-
-.rew_bottom {
-  display: flex;
-  justify-content: center;
-}
-
-.heding_rew {
-  font-family: 'Instrument Serif', serif;
-  font-size: 22vw;
-  color: var(--grey);
-  font-weight: 100;
-  letter-spacing: -4%;
-}
-
-.rew_list {
-  width: 100%;
-  padding-bottom: 8vw;
-}
-
-.review_card {
-  display: flex;
-  gap: 2.8vw;
-  margin-top: 8vw;
-}
-
-.review_photo {
-  flex-shrink: 0;
-  width: 14.6vw;
-  height: 14.6vw;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-}
-
-.review_content {
-  display: flex;
-  flex-direction: column;
-  gap: 2.2vw;
-  max-width: 45vw;
-}
-
-.review_row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.review_name,
-.review_order {
-  font-weight: 600;
-}
-
-.review_btn {
-  flex-shrink: 0;
-  border: 1px solid var(--grey);
-  border-radius: 36px;
-  padding: 4px 10px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.review_arrow {
-  width: 0.83vw;
-  height: 0.83vw;
-  margin-left: 4px;
-  vertical-align: middle;
-}
-
-.rev_1 {
-  margin-left: 8.9vw;
-  margin-top: 4vw;
-}
-
-.rev_2 {
-  margin-left: 25.1vw;
-}
-
-.rev_3 {
-  margin-left: 10vw;
-}
-
 .contacts {
   position: relative;
   z-index: 5;
@@ -432,6 +334,11 @@ body {
   text-shadow:
     2px 0 0 #FFD4DB, -2px 0 0 #FFD4DB, 0 2px 0 #FFD4DB, 0 -2px 0 #FFD4DB,
     1.5px 1.5px 0 #FFD4DB, -1.5px 1.5px 0 #FFD4DB, 1.5px -1.5px 0 #FFD4DB, -1.5px -1.5px 0 #FFD4DB;
+}
+
+/* Drawn by CSS so the h1 text stays "Polina Gotsina" for search and copy-paste */
+.sticker_at::before {
+  content: "@";
 }
 
 .welcome_container {
@@ -1249,56 +1156,6 @@ html.is-locked body {
   }
 
 
-  .rewives .rev_up_cont {
-    flex-direction: column;
-    align-items: flex-start;
-    width: auto;
-    gap: 6vw;
-    margin-top: 47.4vw;
-  }
-
-  .rewives .kittens {
-    width: 66.9vw;
-    height: auto;
-  }
-
-  .rewives .rev_up_cont .h2_regular {
-    font-size: 4vw;
-    max-width: 31vw;
-  }
-
-  .rewives .heding_rew {
-    margin: 0;
-    margin-top: 70.4vw;
-    font-size: 36vw;
-  }
-
-  .review_btn {
-  visibility: hidden;
-  }
-
-  .review_order {
-  min-width: fit-content;
-  }
-
-  .review_text {
-    min-width: auto;
-  }
-
-  .review_content {
-    min-width: 60vw;
-  }
-
-  .rev_2 {
-    margin: 10vw;
-    
-  }
-
-  .rev_1 {
-    margin: 10vw;
-  }
-
-
   .popup_inner {
     padding: 36px 20px 28px;
   }
@@ -1400,6 +1257,123 @@ html.is-locked body {
     max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px);
     border-radius: 22px;
+  }
+}
+
+/* Reviews. Sizes are taken from the mockup and scale with the text (em),
+   offsets scale with the screen (vw) */
+
+.reviews {
+  padding-block: 10.8vw 4vw;
+  background-color: white;
+}
+
+.reviews_heading {
+  margin: 0 0 5.4vw;
+  font-family: 'Instrument Serif', serif;
+  font-size: 5.92vw;
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--grey);
+}
+
+.reviews_list {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(18px, 1.48vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--grey);
+}
+
+.reviews_item {
+  --shift: 16.1vw;
+  box-sizing: border-box;
+  max-width: min(42em, 100% - var(--shift) - 4vw);
+  margin: 0 0 0 var(--shift);
+}
+
+.reviews_item_shifted {
+  --shift: 32.4vw;
+  max-width: min(35em, 100% - var(--shift) - 4vw);
+  margin-top: 3.75em;
+}
+
+.reviews_author {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+}
+
+.reviews_avatar {
+  flex-shrink: 0;
+  width: 2.94em;
+  height: 2.94em;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.reviews_meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-weight: 600;
+}
+
+.reviews_name {
+  font-style: normal;
+}
+
+.reviews_quote {
+  margin: 1em 0 0;
+}
+
+.reviews_quote p {
+  margin: 0;
+}
+
+.reviews_quote p + p {
+  margin-top: 1.2em;
+}
+
+@media (max-width: 768px) {
+  .reviews {
+    padding-block: 24.2vw 8vw;
+  }
+
+  .reviews_heading {
+    margin-bottom: 14.3vw;
+    font-size: 15.6vw;
+  }
+
+  .reviews_list {
+    padding-inline: 7.4vw;
+    font-size: max(14px, 4vw);
+  }
+
+  .reviews_item,
+  .reviews_item_shifted {
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .reviews_author {
+    gap: 4.8vw;
+  }
+
+  .reviews_avatar {
+    width: 15.8vw;
+    height: 15.8vw;
+  }
+
+  .reviews_meta {
+    max-width: 48vw;
+  }
+
+  .reviews_quote {
+    margin-top: 1.25em;
   }
 }
 
