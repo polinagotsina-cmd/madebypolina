@@ -764,7 +764,7 @@ body {
 }
 
 @media (max-width: 370px) {
-  .menu_items a[href="#about"] {
+  .menu_items a[href="#prices"] {
     display: none;
   }
 }
