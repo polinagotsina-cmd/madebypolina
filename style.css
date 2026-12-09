@@ -19,7 +19,7 @@ body {
   padding: 0;
 }
 
-#home, #about, #portfolio, #reviews, #prices, #contacts {
+#home, #about, #portfolio, #reviews, #approach, #contacts {
   scroll-margin-top: 80px;
 }
 
@@ -278,6 +278,55 @@ body {
   object-fit: contain;
   flex-shrink: 0;
   display: block;
+}
+
+a.contact_item {
+  text-decoration: none;
+}
+
+a.contact_item:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.contact_item:focus-visible {
+  outline: 1px solid white;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Phones: tall portrait crop (design/footor phone.png), contacts centred
+   below the photo's person, on a dark gradient so white text stays readable */
+@media (max-width: 768px) {
+  .contacts_bg {
+    height: min(239.75vw, 1000px); /* 810 × 1942 frame, capped for tablets */
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 47% center;
+  }
+
+  .contacts::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+  }
+
+  .contacts_list {
+    z-index: 1;
+    top: auto;
+    right: 0;
+    bottom: 9.8%;
+    left: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .contact_item {
+    padding: 4px 8px;
+    gap: 12px;
+  }
 }
 
 
@@ -764,7 +813,7 @@ body {
 }
 
 @media (max-width: 370px) {
-  .menu_items a[href="#prices"] {
+  .menu_items a[href="#approach"] {
     display: none;
   }
 }
@@ -1264,7 +1313,7 @@ html.is-locked body {
    offsets scale with the screen (vw) */
 
 .reviews {
-  padding-block: 10.8vw 4vw;
+  padding-block: 10.8vw 15.7vw;
   background-color: white;
 }
 
@@ -1340,7 +1389,7 @@ html.is-locked body {
 
 @media (max-width: 768px) {
   .reviews {
-    padding-block: 24.2vw 8vw;
+    padding-block: 24.2vw 24.7vw;
   }
 
   .reviews_heading {
